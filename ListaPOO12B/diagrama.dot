@@ -1,0 +1,12 @@
+digraph UML {
+ graph [rankdir=BT, bgcolor="white", pad=0.3, nodesep=0.25, ranksep=0.7, labelloc=t, label="Camada de persistência — Lista 12B", fontsize=20, fontname="Arial"];
+ node [shape=record, fontname="Arial", fontsize=11, style=filled, fillcolor="#f2f5f9"];
+ edge [arrowhead=empty];
+ DAO [label="DAO\<T\>|objetos : list\larquivo : Path\lmodelo : type\l|+ Abrir()\l+ Salvar()\l+ Inserir(obj)\l+ Listar()\l+ Listar_Id(id)\l+ Atualizar(obj)\l+ Excluir(obj)\l"];
+ ClienteDAO [label="ClienteDAO|arquivo = clientes.json\lmodelo = Cliente\l"];
+ CategoriaDAO [label="CategoriaDAO|arquivo = categorias.json\lmodelo = Categoria\l"];
+ ProdutoDAO [label="ProdutoDAO|arquivo = produtos.json\lmodelo = Produto\l"];
+ VendaDAO [label="VendaDAO|arquivo = vendas.json\lmodelo = Venda\l"];
+ CarrinhoDAO [label="CarrinhoDAO|arquivo = carrinhos.json\lmodelo = Carrinho\l"];
+ {ClienteDAO CategoriaDAO ProdutoDAO VendaDAO CarrinhoDAO} -> DAO;
+}
